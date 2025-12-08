@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Taller de IA Generativa para la Práctica Jurídica</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Taller de Inteligencia Artificial Generativa para la práctica jurídica. De las funciones básicas al diseño de prompts para tareas jurídicas reales. Modalidad presencial remota." />
+
+  <!-- Open Graph / Redes sociales -->
+  <meta property="og:title" content="Taller de IA Generativa para la Práctica Jurídica" />
+  <meta property="og:description" content="Incrementá tu productividad jurídica con IA generativa, de las funciones básicas al diseño de prompts para casos reales." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tudominio.com" />
+  <meta property="og:image" content="https://tudominio.com/preview-ia-practica-juridica.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Taller de IA Generativa para la Práctica Jurídica" />
+  <meta name="twitter:description" content="Capacitación práctica para abogad@s, personal judicial y estudiantes avanzados de Derecho." />
+
+  <!-- Tipografía (ejemplo con Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-main: #05060a;
+      --bg-elevated: #0c0f1a;
+      --accent: #7c5cff;
+      --accent-soft: rgba(124, 92, 255, 0.12);
+      --accent-strong: #b399ff;
+      --text-main: #f5f5f7;
+      --text-muted: #a0a3b1;
+      --text-soft: #6b6f80;
+      --border-subtle: #1d2130;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.45);
+      --max-width: 1120px;
+      --nav-height: 72px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top left, #111527 0, #05060a 50%, #02030a 100%);
+      color: var(--text-main);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* NAVBAR */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, rgba(5, 6, 10, 0.95), rgba(5, 6, 10, 0.65));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .nav {
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 20% 0, #ff8ba7, #7c5cff, #43c7ff);
+      box-shadow: 0 0 18px rgba(124, 92, 255, 0.65);
+    }
+
+    .logo-text {
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      transition: color 0.18s ease, transform 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.22s ease, transform 0.18s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #05060a;
+      box-shadow: 0 12px 30px rgba(124, 92, 255, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 15px 38px rgba(124, 92, 255, 0.6);
+    }
+
+    .btn-ghost {
+      border-color: rgba(255, 255, 255, 0.14);
+      background: rgba(7, 9, 20, 0.6);
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255, 255, 255, 0.34);
+      color: var(--text-main);
+      transform: translateY(-1px);
+    }
+
+    .nav-burger {
+      display: none;
+      width: 30px;
+      height: 24px;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .nav-burger span {
+      height: 2px;
+      border-radius: 999px;
+      background: #e6e6f0;
+      width: 100%;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 64px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      padding: 4px 8px 4px 4px;
+      border-radius: 999px;
+      background: rgba(7, 9, 24, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--accent-strong);
+      margin-bottom: 18px;
+    }
+
+    .hero-eyebrow-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      font-size: 0.75rem;
+      color: var(--accent-strong);
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 4vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero-title span.gradient {
+      background: linear-gradient(135deg, #ffffff, #b399ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      line-height: 1.6;
+      margin-bottom: 26px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      margin-bottom: 24px;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-meta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #43c7ff;
+      box-shadow: 0 0 12px rgba(67, 199, 255, 0.8);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-note {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .hero-note strong {
+      color: var(--accent-strong);
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top right, rgba(124, 92, 255, 0.22), transparent 55%),
+                  var(--bg-elevated);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 18px 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .hero-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(4, 224, 140, 0.1);
+      color: #6cffc3;
+      border: 1px solid rgba(108, 255, 195, 0.4);
+      font-size: 0.72rem;
+    }
+
+    .hero-timeline {
+      margin-top: 6px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .hero-timeline span {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(7, 9, 25, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .hero-mock {
+      margin-top: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: radial-gradient(circle at top left, rgba(67, 199, 255, 0.18), transparent 55%),
+                  #050712;
+      padding: 14px;
+      font-size: 0.78rem;
+    }
+
+    .hero-mock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .hero-mock-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .hero-mock-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+    }
+
+    .hero-mock-dots span:nth-child(1) { background: #ff5c7a; }
+    .hero-mock-dots span:nth-child(2) { background: #ffc14d; }
+    .hero-mock-dots span:nth-child(3) { background: #36d39a; }
+
+    .hero-mock-title {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .hero-mock-body {
+      background: rgba(7, 9, 26, 0.9);
+      border-radius: var(--radius-sm);
+      padding: 10px 10px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      line-height: 1.5;
+    }
+
+    .hero-mock-body span.token {
+      display: inline-flex;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(124, 92, 255, 0.2);
+      color: var(--accent-strong);
+      font-size: 0.72rem;
+      margin: 0 2px;
+    }
+
+    /* SECCIONES GENERALES */
+
+    section {
+      padding: 40px 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+      align-items: flex-end;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin: 0 0 4px;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-strong);
+      margin-bottom: 6px;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 420px;
+      line-height: 1.6;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(9, 11, 23, 0.96);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      padding: 18px 16px 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at top, rgba(124, 92, 255, 0.22), transparent 55%);
+      transition: opacity 0.25s ease;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      color: var(--accent-strong);
+      margin-bottom: 8px;
+    }
+
+    .card-body {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .card-footer {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    /* PROGRAMA */
+
+    .program-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 26px;
+      align-items: flex-start;
+    }
+
+    .program-outline {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: rgba(7, 9, 22, 0.9);
+      padding: 16px 16px 10px;
+      font-size: 0.86rem;
+    }
+
+    .program-outline h3 {
+      font-size: 0.95rem;
+      margin-top: 4px;
+      margin-bottom: 10px;
+    }
+
+    .program-item {
+      padding: 8px 0;
+      border-top: 1px dashed rgba(255, 255, 255, 0.08);
+    }
+
+    .program-item:first-of-type {
+      border-top: none;
+    }
+
+    .program-item-title {
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+
+    .program-item-meta {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+
+    .program-item p {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    .program-side {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .program-pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      padding: 4px 9px;
+      font-size: 0.75rem;
+      border-radius: 999px;
+      background: rgba(9, 11, 24, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-soft);
+    }
+
+    /* CASOS DE USO */
+
+    .usecases-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr);
+      gap: 20px;
+    }
+
+    .usecase {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .usecase h3 {
+      font-size: 0.98rem;
+      margin-top: 0;
+      margin-bottom: 6px;
+    }
+
+    .usecase-label {
+      font-size: 0.75rem;
+      color: var(--accent-strong);
+      margin-bottom: 6px;
+    }
+
+    .usecase-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      margin-top: 8px;
+    }
+
+    .usecase-badge span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(124, 92, 255, 0.9);
+    }
+
+    /* TESTIMONIOS */
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .testimonial {
+      background: rgba(9, 11, 23, 0.96);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      padding: 14px 14px 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .testimonial-quote {
+      margin-bottom: 10px;
+    }
+
+    .testimonial-meta {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .testimonial-meta strong {
+      color: var(--text-main);
+    }
+
+    /* FAQ */
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 24px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .faq-item {
+      padding: 10px 0;
+      border-top: 1px dashed rgba(255, 255, 255, 0.08);
+    }
+
+    .faq-item:first-of-type {
+      border-top: none;
+    }
+
+    .faq-q {
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .faq-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(9, 11, 23, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .faq-note strong {
+      color: var(--accent-strong);
+    }
+
+    /* CTA FINAL */
+
+    .cta-final {
+      margin-top: 20px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: radial-gradient(circle at top left, rgba(124, 92, 255, 0.28), transparent 60%),
+                  rgba(6, 9, 22, 0.96);
+      padding: 20px 18px 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .cta-final h2 {
+      font-size: 1.2rem;
+      margin: 0 0 6px;
+    }
+
+    .cta-final p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .cta-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    .cta-form-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .input {
+      flex: 1;
+      min-width: 0;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(7, 9, 23, 0.95);
+      color: var(--text-main);
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    .input::placeholder {
+      color: var(--text-soft);
+    }
+
+    .cta-disclaimer {
+      font-size: 0.72rem;
+      color: var(--text-soft);
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 18px 0 24px;
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-soft);
+    }
+
+    .footer-links a:hover {
+      color: var(--text-main);
+    }
+
+    /* ANIMACIÓN SCROLL */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .program-grid,
+      .faq-grid,
+      .cta-final,
+      .usecases-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .testimonials {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .nav-links {
+        position: fixed;
+        inset: var(--nav-height) 0 auto 0;
+        background: rgba(5, 6, 12, 0.98);
+        padding: 18px 20px 18px;
+        flex-direction: column;
+        gap: 14px;
+        transform: translateY(-100%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.22s ease, opacity 0.22s ease;
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-burger {
+        display: flex;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .cta-final {
+        padding: 18px 14px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding-top: 40px;
+      }
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="container nav">
+        <div class="logo">
+          <div class="logo-mark" aria-hidden="true"></div>
+          <div class="logo-text">IA · Práctica Jurídica</div>
+        </div>
+
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="#publico">Público objetivo</a>
+          <a href="#programa">Clases</a>
+          <a href="#casos-uso">Casos de uso</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="nav-cta">
+          <button class="btn btn-ghost" onclick="document.getElementById('programa').scrollIntoView({behavior: 'smooth'})">
+            Ver contenido
+          </button>
+          <button class="btn btn-primary" onclick="document.getElementById('contacto').scrollIntoView({behavior: 'smooth'})">
+            Reservar vacante
+          </button>
+        </div>
+
+        <button class="nav-burger" aria-label="Abrir menú" id="burger">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-eyebrow">
+              <span class="hero-eyebrow-pill">Taller de IA Generativa · Presencial remoto</span>
+              4 clases de 2 horas
+            </div>
+            <h1 class="hero-title">
+              Taller de Inteligencia Artificial Generativa para la <span class="gradient">Práctica Jurídica</span>
+            </h1>
+            <p class="hero-subtitle">
+              De las funciones básicas al diseño de prompts para tareas jurídicas reales. Pensado para abogad@s en ejercicio liberal, personal del Poder Judicial, organismos públicos y estudiantes avanzados de Derecho.
+            </p>
+
+            <div class="hero-meta">
+              <span><span class="hero-meta-dot"></span> Incrementá productividad y calidad en tus tareas jurídicas</span>
+              <span>⏱ 4 clases · 2 hs cada una</span>
+              <span>🧠 Enfoque ético, crítico y aplicado</span>
+            </div>
+
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="document.getElementById('contacto').scrollIntoView({behavior: 'smooth'})">
+                Quiero más información
+              </button>
+              <button class="btn btn-ghost" onclick="document.getElementById('programa').scrollIntoView({behavior: 'smooth'})">
+                Ver programa detallado
+              </button>
+            </div>
+
+            <div class="hero-note">
+              Objetivo general: <strong>incrementar la productividad y la calidad de las tareas jurídicas</strong> mediante el uso eficiente y ético de aplicaciones de IA generativa (IAGen).
+            </div>
+          </div>
+
+          <!-- Tarjeta tipo demo -->
+          <aside class="hero-card" aria-label="Ejemplo de uso">
+            <div class="hero-card-header">
+              <div>
+                <div style="font-size:0.86rem;">Prompt jurídico en acción</div>
+                <div style="font-size:0.76rem; color:var(--text-soft);">Del borrador desordenado al escrito claro y verificable</div>
+              </div>
+              <div class="hero-badge">Menos tiempo · Más claridad</div>
+            </div>
+
+            <div class="hero-timeline">
+              <span>Contratos</span>
+              <span>Escritos judiciales</span>
+              <span>Dictámenes</span>
+            </div>
+
+            <div class="hero-mock">
+              <div class="hero-mock-header">
+                <div class="hero-mock-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="hero-mock-title">Prompt · Control de cláusulas abusivas</div>
+              </div>
+              <div class="hero-mock-body">
+                Analizá este contrato de consumo y
+                <span class="token">detectá cláusulas abusivas</span>
+                o desequilibradas, indicando:
+                <br /><br />
+                1) cláusula identificada, 2) por qué puede ser abusiva según la normativa de
+                <span class="token">defensa del consumidor</span>, 3) propuesta de redacción alternativa
+                más equilibrada.
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- PÚBLICO OBJETIVO / PROPÓSITOS -->
+      <section id="publico" class="reveal">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">¿Para quién es este taller?</div>
+              <h2 class="section-title">Público objetivo y propósitos</h2>
+            </div>
+            <p class="section-subtitle">
+              Un espacio diseñado para quienes quieren integrar la IA generativa a su práctica profesional sin perder de vista el razonamiento jurídico, la ética y la calidad técnica de su trabajo.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <div class="card-tag">Público objetivo</div>
+              <h3 class="card-title">Profesionales y futuros profesionales del Derecho</h3>
+              <div class="card-body">
+                • Abogados en ejercicio liberal.<br/>
+                • Personal del Poder Judicial y organismos públicos.<br/>
+                • Estudiantes avanzados de Derecho interesados en IA aplicada.
+              </div>
+              <div class="card-footer">
+                No se requieren conocimientos previos de programación.
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-tag">Propósitos</div>
+              <h3 class="card-title">IA como aliada del pensamiento jurídico</h3>
+              <div class="card-body">
+                • Generar conciencia sobre la utilidad de la IAGen en el Derecho.<br/>
+                • Promover la IAGen como herramienta para potenciar creatividad y razonamiento crítico.<br/>
+                • Despertar curiosidad y actitud exploratoria frente a la IA.
+              </div>
+              <div class="card-footer">
+                Enfoque centrado en el criterio humano, no en la automatización ciega.
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-tag">Objetivos específicos</div>
+              <h3 class="card-title">Lo que vas a poder hacer al finalizar</h3>
+              <div class="card-body">
+                • Conocer potencialidades y límites de la IAGen.<br/>
+                • Operar aplicaciones de IAGen para tareas jurídicas, aun sin experiencia previa.<br/>
+                • Aplicar pautas de uso responsable y ético.<br/>
+                • Redactar prompts efectivos para distintos escenarios jurídicos.<br/>
+                • Evaluar críticamente la pertinencia y exactitud de respuestas de IAGen.
+              </div>
+              <div class="card-footer">
+                Del “probar IA” a usarla con método y criterio.
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROGRAMA: CLASES -->
+      <section id="programa" class="reveal">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Contenido del taller</div>
+              <h2 class="section-title">4 clases · 2 horas cada una</h2>
+            </div>
+            <p class="section-subtitle">
+              Modalidad presencial remota, con enfoque mixto: explicación magistral, demostraciones en pantalla y resolución de tareas jurídicas reales con IA.
+            </p>
+          </div>
+
+          <div class="program-grid">
+            <div class="program-outline">
+              <h3>Detalle de clases</h3>
+
+              <div class="program-item">
+                <div class="program-item-title">Clase 1 · Introducción a la IA generativa</div>
+                <div class="program-item-meta">Conceptos básicos y primeros casos de uso jurídicos</div>
+                <p>
+                  • Definición de inteligencia artificial y tipos.<br/>
+                  • ABC de la IA generativa.<br/>
+                  • Modelos más populares: ChatGPT, Claude, Gemini, DeepSeek, Perplexity.<br/>
+                  • Ingreso, interfaz y configuración inicial en ChatGPT y Gemini.<br/>
+                  • Enfoque para interactuar, privacidad de datos y anonimización.<br/>
+                  • Capacidades multimodales.<br/>
+                  <strong>Casos de uso:</strong> redacción y control de documentos; detección de cláusulas abusivas en contratos de consumo y alquiler.
+                </p>
+              </div>
+
+              <div class="program-item">
+                <div class="program-item-title">Clase 2 · Aplicaciones de IA para la práctica jurídica</div>
+                <div class="program-item-meta">Productividad, investigación y gestión de información</div>
+                <p>
+                  • Investigación con IA y búsqueda profunda.<br/>
+                  • Imágenes con IA para marketing profesional y exposición de contenidos.<br/>
+                  • NotebookLM y gestión de documentos. Introducción a RAG para consultas sobre documentos jurídicos confiables.<br/>
+                  • Agenda de tareas con Gemini y recursos para aumentar productividad.<br/>
+                  • Herramientas de transcripción para audiencias y declaraciones.<br/>
+                  • Desarrollo de páginas web generadas con IA.<br/>
+                  • Alucinaciones, técnicas para reducirlas, sesgos y riesgos asociados.<br/>
+                  <strong>Casos de uso:</strong> preparación de testigos con simulación de preguntas; elaboración de alegatos; análisis de resoluciones para recursos.
+                </p>
+              </div>
+
+              <div class="program-item">
+                <div class="program-item-title">Clase 3 · Ingeniería de prompt básica</div>
+                <div class="program-item-meta">De la pregunta suelta al sistema de prompts</div>
+                <p>
+                  • Qué es la ingeniería de prompts. Recomendaciones generales.<br/>
+                  • Formato del prompt y sus elementos clave.<br/>
+                  • Estrategias y tácticas de prompting.<br/>
+                  • Razonamiento con IA: cadenas de prompts y pasos intermedios.<br/>
+                  <strong>Casos de uso:</strong> diseño de estrategia procesal; elaboración y revisión de demandas; ofrecimiento de pruebas y argumentos; simulacro de mediación asistida por IA.
+                </p>
+              </div>
+
+              <div class="program-item">
+                <div class="program-item-title">Clase 4 · Desafíos de la IA generativa y agentes de IA</div>
+                <div class="program-item-meta">Diseño de GPTs y Gems para tareas jurídicas</div>
+                <p>
+                  • Diseño de GPTs (ChatGPT) y Gems (Gemini) mediante ingeniería de prompts.<br/>
+                  • Identificación de tareas automatizables y potenciables con IA.<br/>
+                  • Diseño de un system prompt alineado a la tarea jurídica.<br/>
+                  • Evaluación de resultados y ajustes iterativos.<br/>
+                  <strong>Casos de uso:</strong> elaboración de agentes de IAGen para tareas jurídicas concretas (ej.: análisis de resoluciones, borradores de escritos, checklists procesales).
+                </p>
+              </div>
+            </div>
+
+            <aside class="program-side">
+              <p><strong>Enfoque didáctico</strong></p>
+              <p>
+                El taller adopta un <strong>enfoque mixto</strong> basado en explicación magistral y formación de competencias. Cada clase combina:
+              </p>
+              <ul style="margin:0 0 0 18px; padding:0; color:var(--text-soft);">
+                <li>Demostraciones en pantalla del uso de modelos de IAGen (estilo tutorial).</li>
+                <li>Bloques prácticos para aplicar las funciones a tareas jurídicas reales.</li>
+              </ul>
+              <p style="margin-top:10px;">
+                La propuesta busca que el estudiante:
+              </p>
+              <ul style="margin:0 0 0 18px; padding:0; color:var(--text-soft);">
+                <li>Se familiarice con las aplicaciones más utilizadas de IAGen.</li>
+                <li>Salga del curso con <strong>prompts eficientes</strong> y reutilizables.</li>
+                <li>Sea capaz de <strong>personalizar GPTs o Gems</strong> para una o más tareas jurídicas.</li>
+              </ul>
+
+              <div class="program-pill-list">
+                <span class="pill">Presencial remoto</span>
+                <span class="pill">Demostraciones en vivo</span>
+                <span class="pill">Casos jurídicos reales</span>
+                <span class="pill">Prompts listos para usar</span>
+                <span class="pill">Material de apoyo</span>
+              </div>
+
+              <p style="margin-top:14px;"><strong>Evaluación</strong></p>
+              <p>
+                • <em>Cuestionario de seguimiento</em>: multiple choice sobre contenidos de las clases (obligatorio, sin calificación).<br/>
+                • <em>Trabajo final</em>: aplicación personalizada de una herramienta de IA a una tarea concreta, con análisis crítico de las respuestas emitidas.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- CASOS DE USO DESTACADOS -->
+      <section id="casos-uso" class="reveal">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Aplicación en el día a día</div>
+              <h2 class="section-title">Casos de uso jurídicos que trabajamos</h2>
+            </div>
+            <p class="section-subtitle">
+              No es un curso abstracto: cada bloque apunta a tareas concretas que realizás en el estudio, el juzgado o la cátedra.
+            </p>
+          </div>
+
+          <div class="usecases-grid">
+            <article class="card usecase">
+              <div class="usecase-label">Litigación y asesoramiento</div>
+              <h3>Escritos, contratos y audiencias mejor preparados</h3>
+              <p>
+                • Redacción y control de escritos judiciales y dictámenes.<br/>
+                • Detección de cláusulas abusivas en contratos de consumo y alquiler.<br/>
+                • Preparación de testigos mediante simulación de preguntas.<br/>
+                • Elaboración de alegatos y organización de argumentos.
+              </p>
+              <div class="usecase-badge">
+                <span class="dot"></span> Objetivo: más tiempo para la estrategia, menos tiempo en tareas repetitivas.
+              </div>
+            </article>
+
+            <article class="card usecase">
+              <div class="usecase-label">Poder Judicial, organismos y academia</div>
+              <h3>Análisis de resoluciones y agentes a medida</h3>
+              <p>
+                • Análisis asistido de resoluciones judiciales para elaboración de recursos.<br/>
+                • Uso de NotebookLM y RAG para consultas sobre documentos jurídicos confiables.<br/>
+                • Diseño de agentes (GPTs/Gems) para tareas específicas: resúmenes, cuadros comparativos, checklists procesales.<br/>
+                • Uso de IA en docencia y clínicas jurídicas.
+              </p>
+              <div class="usecase-badge">
+                <span class="dot"></span> Objetivo: institucionalizar un uso responsable y documentado de la IAGen.
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIOS (GENÉRICOS EDITABLES) -->
+      <section class="reveal">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Experiencia de participantes</div>
+              <h2 class="section-title">Qué destacan quienes ya se forman en IA jurídica</h2>
+            </div>
+          </div>
+
+          <div class="testimonials">
+            <article class="testimonial">
+              <div class="testimonial-quote">
+                “Pude pasar de hacer preguntas sueltas a tener prompts ordenados para demandas, recursos y contratos. Cambió la forma en que organizo el trabajo diario.”
+              </div>
+              <div class="testimonial-meta">
+                <strong>Abogada litigante</strong> · Fuero civil y comercial
+              </div>
+            </article>
+
+            <article class="testimonial">
+              <div class="testimonial-quote">
+                “El enfoque en ética, límites y sesgos fue clave. No es un curso de ‘moda tecnológica’, sino una herramienta seria para el Poder Judicial.”
+              </div>
+              <div class="testimonial-meta">
+                <strong>Funcionario judicial</strong> · Área civil / laboral
+              </div>
+            </article>
+
+            <article class="testimonial">
+              <div class="testimonial-quote">
+                “Me permitió llevar a clase ejemplos concretos y realistas sobre IA y Derecho, sin perder el foco en la argumentación y la prueba.”
+              </div>
+              <div class="testimonial-meta">
+                <strong>Docente de Derecho</strong> · Nivel universitario
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="reveal">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Preguntas frecuentes</div>
+              <h2 class="section-title">Lo que suelen preguntar antes de inscribirse</h2>
+            </div>
+          </div>
+
+          <div class="faq-grid">
+            <div>
+              <div class="faq-item">
+                <div class="faq-q">¿Necesito experiencia previa con IA o programación?</div>
+                <div>
+                  No. El taller está pensado para abogad@s, personal judicial y estudiantes avanzados. Se parte desde las funciones básicas y se avanza hacia el diseño de prompts y agentes, siempre con acompañamiento.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <div class="faq-q">¿Qué herramientas vamos a usar?</div>
+                <div>
+                  Principalmente <strong>ChatGPT</strong> y <strong>Gemini</strong>, con referencias a Claude, DeepSeek, Perplexity, NotebookLM y herramientas de transcripción. Siempre se explica cómo acceder y configurar las versiones disponibles.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <div class="faq-q">¿Cómo se aborda la ética y el uso responsable?</div>
+                <div>
+                  Se trabajan pautas de privacidad, anonimización y límites de la IAGen. Se hace énfasis en la responsabilidad indelegable del profesional, la necesidad de verificar la información y los riesgos de alucinaciones y sesgos.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <div class="faq-q">¿Qué me llevo al finalizar el taller?</div>
+                <div>
+                  • Un conjunto de prompts y estructuras reutilizables para tareas jurídicas.<br/>
+                  • Criterios claros para evaluar respuestas de IA.<br/>
+                  • Una experiencia práctica en el diseño de un agente de IA aplicado a tu propia realidad profesional.
+                </div>
+              </div>
+            </div>
+
+            <aside>
+              <div class="faq-note">
+                <strong>Modalidad:</strong> presencial remoto, con clases en vivo y espacio para preguntas en tiempo real. Las actividades de evaluación (cuestionario y trabajo final) están pensadas para consolidar lo aprendido, no para “aprobar un examen”.
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA FINAL / CONTACTO -->
+      <section id="contacto" class="reveal">
+        <div class="container">
+          <div class="cta-final">
+            <div>
+              <h2>¿Te gustaría participar o llevar el taller a tu institución?</h2>
+              <p>
+                Completá el formulario y recibirás la información sobre próximas fechas, aranceles y modalidad de inscripción. También podemos coordinar ediciones a medida para estudios, organismos o cátedras.
+              </p>
+            </div>
+            <form class="cta-form" onsubmit="handleSubmit(event)">
+              <div class="cta-form-row">
+                <input class="input" type="text" name="nombre" placeholder="Tu nombre y apellido" required />
+              </div>
+              <div class="cta-form-row">
+                <input class="input" type="email" name="email" placeholder="Mail de contacto" required />
+              </div>
+              <div class="cta-form-row">
+                <input class="input" type="text" name="rol" placeholder="Rol (abogad@, personal judicial, estudiante, etc.)" />
+              </div>
+              <div class="cta-form-row">
+                <input class="input" type="text" name="organizacion" placeholder="Estudio, organismo o institución (opcional)" />
+              </div>
+              <div class="cta-form-row">
+                <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+                  Enviar consulta
+                </button>
+              </div>
+              <div class="cta-disclaimer">
+                Usaremos estos datos únicamente para enviarte información sobre este taller de IA generativa para la práctica jurídica.
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-row">
+        <div>© <span id="year"></span> Taller de IA Generativa para la Práctica Jurídica · Todos los derechos reservados.</div>
+        <div class="footer-links">
+          <a href="#publico">Público objetivo</a>
+          <a href="#programa">Clases</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Año dinámico
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Menú móvil
+    const burger = document.getElementById("burger");
+    const navLinks = document.querySelector(".nav-links");
+
+    burger.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+      });
+    });
+
+    // Animación scroll
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.16 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Manejo simple del formulario (podés reemplazar por backend real)
+    function handleSubmit(event) {
+      event.preventDefault();
+      alert("Gracias por tu interés. Te contactaremos a la brevedad con más información sobre el taller.");
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
