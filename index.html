@@ -2,21 +2,21 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <title>Taller de IA Generativa para la Práctica Jurídica</title>
+  <title>IA Generativa para Abogad@s | Capacitación Profesional</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Taller de Inteligencia Artificial Generativa para la práctica jurídica. De las funciones básicas al diseño de prompts para tareas jurídicas reales. Modalidad presencial remota." />
+  <meta name="description" content="Capacitación profesional en IA generativa aplicada a la práctica jurídica. Diseñada para abogad@s, magistrad@s y equipos legales que quieren trabajar con IA de forma responsable y eficiente." />
 
   <!-- Open Graph / Redes sociales -->
-  <meta property="og:title" content="Taller de IA Generativa para la Práctica Jurídica" />
-  <meta property="og:description" content="Incrementá tu productividad jurídica con IA generativa, de las funciones básicas al diseño de prompts para casos reales." />
+  <meta property="og:title" content="IA Generativa para Abogad@s | Capacitación Profesional" />
+  <meta property="og:description" content="Aprendé a usar IA generativa en tu práctica jurídica con criterios éticos, técnicos y procesales claros." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tudominio.com" />
-  <meta property="og:image" content="https://tudominio.com/preview-ia-practica-juridica.jpg" />
+  <meta property="og:image" content="https://tudominio.com/preview-ia-abogados.jpg" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Taller de IA Generativa para la Práctica Jurídica" />
-  <meta name="twitter:description" content="Capacitación práctica para abogad@s, personal judicial y estudiantes avanzados de Derecho." />
+  <meta name="twitter:title" content="IA Generativa para Abogad@s" />
+  <meta name="twitter:description" content="Capacitación especializada en IA generativa aplicada al derecho." />
 
   <!-- Tipografía (ejemplo con Inter) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,6 +34,7 @@
       --text-muted: #a0a3b1;
       --text-soft: #6b6f80;
       --border-subtle: #1d2130;
+      --danger: #ff5c7a;
       --radius-lg: 18px;
       --radius-md: 12px;
       --radius-sm: 8px;
@@ -68,6 +69,8 @@
       max-width: 100%;
       display: block;
     }
+
+    /* Layout base */
 
     .page {
       min-height: 100vh;
@@ -428,6 +431,8 @@
       line-height: 1.6;
     }
 
+    /* Sección: Pensado para abogad@s */
+
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -481,7 +486,7 @@
       color: var(--text-soft);
     }
 
-    /* PROGRAMA */
+    /* Sección: Programa */
 
     .program-grid {
       display: grid;
@@ -551,7 +556,7 @@
       color: var(--text-soft);
     }
 
-    /* CASOS DE USO */
+    /* Sección: Casos de uso */
 
     .usecases-grid {
       display: grid;
@@ -594,7 +599,7 @@
       box-shadow: 0 0 10px rgba(124, 92, 255, 0.9);
     }
 
-    /* TESTIMONIOS */
+    /* Sección: Testimonios */
 
     .testimonials {
       display: grid;
@@ -625,7 +630,7 @@
       color: var(--text-main);
     }
 
-    /* FAQ */
+    /* Sección: FAQ */
 
     .faq-grid {
       display: grid;
@@ -664,7 +669,7 @@
       color: var(--accent-strong);
     }
 
-    /* CTA FINAL */
+    /* Sección: CTA final */
 
     .cta-final {
       margin-top: 20px;
@@ -756,7 +761,7 @@
       color: var(--text-main);
     }
 
-    /* ANIMACIÓN SCROLL */
+    /* ANIMACIONES de scroll (intersección) */
 
     .reveal {
       opacity: 0;
@@ -840,22 +845,22 @@
       <div class="container nav">
         <div class="logo">
           <div class="logo-mark" aria-hidden="true"></div>
-          <div class="logo-text">IA · Práctica Jurídica</div>
+          <div class="logo-text">IA · Derecho</div>
         </div>
 
         <nav class="nav-links" aria-label="Navegación principal">
-          <a href="#publico">Público objetivo</a>
-          <a href="#programa">Clases</a>
+          <a href="#para-abogados">Para abogad@s</a>
+          <a href="#programa">Programa</a>
           <a href="#casos-uso">Casos de uso</a>
           <a href="#faq">FAQ</a>
         </nav>
 
         <div class="nav-cta">
-          <button class="btn btn-ghost" onclick="document.getElementById('programa').scrollIntoView({behavior: 'smooth'})">
-            Ver contenido
+          <button class="btn btn-ghost" onclick="document.getElementById('contacto').scrollIntoView({behavior: 'smooth'})">
+            Ver próximas ediciones
           </button>
           <button class="btn btn-primary" onclick="document.getElementById('contacto').scrollIntoView({behavior: 'smooth'})">
-            Reservar vacante
+            Reservar cupo
           </button>
         </div>
 
@@ -871,20 +876,21 @@
         <div class="container hero-grid">
           <div>
             <div class="hero-eyebrow">
-              <span class="hero-eyebrow-pill">Taller de IA Generativa · Presencial remoto</span>
-              4 clases de 2 horas
+              <span class="hero-eyebrow-pill">Capacitación en vivo · 100% aplicada</span>
+              Cohortes reducidas
             </div>
             <h1 class="hero-title">
-              Taller de Inteligencia Artificial Generativa para la <span class="gradient">Práctica Jurídica</span>
+              IA generativa para <span class="gradient">abogad@s y operadores jurídicos</span>
             </h1>
             <p class="hero-subtitle">
-              De las funciones básicas al diseño de prompts para tareas jurídicas reales. Pensado para abogad@s en ejercicio liberal, personal del Poder Judicial, organismos públicos y estudiantes avanzados de Derecho.
+              Aprendé a trabajar con modelos como ChatGPT de forma técnicamente solvente y éticamente responsable.
+              Diseñado para la práctica diaria: escritos, análisis de casos, jurisprudencia y gestión del tiempo.
             </p>
 
             <div class="hero-meta">
-              <span><span class="hero-meta-dot"></span> Incrementá productividad y calidad en tus tareas jurídicas</span>
-              <span>⏱ 4 clases · 2 hs cada una</span>
-              <span>🧠 Enfoque ético, crítico y aplicado</span>
+              <span><span class="hero-meta-dot"></span> Orientado a práctica jurídica (Argentina / LATAM)</span>
+              <span>⏱ 8–12 horas de entrenamiento guiado</span>
+              <span>📂 Plantillas y prompts listos para usar</span>
             </div>
 
             <div class="hero-actions">
@@ -892,29 +898,30 @@
                 Quiero más información
               </button>
               <button class="btn btn-ghost" onclick="document.getElementById('programa').scrollIntoView({behavior: 'smooth'})">
-                Ver programa detallado
+                Ver programa completo
               </button>
             </div>
 
             <div class="hero-note">
-              Objetivo general: <strong>incrementar la productividad y la calidad de las tareas jurídicas</strong> mediante el uso eficiente y ético de aplicaciones de IA generativa (IAGen).
+              Próxima edición: <strong>online, en vivo</strong>. Ideal para estudios jurídicos, magistrad@s,
+              funcionari@s y académicos que quieren integrar IA sin perder rigor jurídico.
             </div>
           </div>
 
-          <!-- Tarjeta tipo demo -->
+          <!-- Tarjeta tipo demo de producto -->
           <aside class="hero-card" aria-label="Ejemplo de uso">
             <div class="hero-card-header">
               <div>
-                <div style="font-size:0.86rem;">Prompt jurídico en acción</div>
-                <div style="font-size:0.76rem; color:var(--text-soft);">Del borrador desordenado al escrito claro y verificable</div>
+                <div style="font-size:0.86rem;">Workflow IA · Estudio jurídico</div>
+                <div style="font-size:0.76rem; color:var(--text-soft);">De consulta desordenada a sistema de prompts reutilizables</div>
               </div>
-              <div class="hero-badge">Menos tiempo · Más claridad</div>
+              <div class="hero-badge">+2 h/diarias recuperadas</div>
             </div>
 
             <div class="hero-timeline">
-              <span>Contratos</span>
-              <span>Escritos judiciales</span>
-              <span>Dictámenes</span>
+              <span>Redacción de escritos</span>
+              <span>Análisis de prueba</span>
+              <span>Planificación de audiencias</span>
             </div>
 
             <div class="hero-mock">
@@ -922,267 +929,240 @@
                 <div class="hero-mock-dots" aria-hidden="true">
                   <span></span><span></span><span></span>
                 </div>
-                <div class="hero-mock-title">Prompt · Control de cláusulas abusivas</div>
+                <div class="hero-mock-title">Prompt interno · Prescripción adquisitiva</div>
               </div>
               <div class="hero-mock-body">
-                Analizá este contrato de consumo y
-                <span class="token">detectá cláusulas abusivas</span>
-                o desequilibradas, indicando:
+                Estructurá la <span class="token">valoración probatoria</span> de este caso de
+                <span class="token">prescripción adquisitiva</span> siguiendo la
+                <span class="token">sana crítica racional</span>, diferenciando:
                 <br /><br />
-                1) cláusula identificada, 2) por qué puede ser abusiva según la normativa de
-                <span class="token">defensa del consumidor</span>, 3) propuesta de redacción alternativa
-                más equilibrada.
+                1) hechos acreditados, 2) prueba insuficiente, 3) lagunas de información.
+                Señalá posibles <span class="token">sesgos</span> y proponé preguntas aclaratorias
+                para la audiencia de vista de causa.
               </div>
             </div>
           </aside>
         </div>
       </section>
 
-      <!-- PÚBLICO OBJETIVO / PROPÓSITOS -->
-      <section id="publico" class="reveal">
+      <!-- PARA ABOGADOS -->
+      <section id="para-abogados" class="reveal">
         <div class="container">
           <div class="section-header">
             <div>
-              <div class="section-kicker">¿Para quién es este taller?</div>
-              <h2 class="section-title">Público objetivo y propósitos</h2>
+              <div class="section-kicker">Diseñado para el mundo jurídico</div>
+              <h2 class="section-title">Lo que un abogado realmente necesita aprender de IA</h2>
             </div>
             <p class="section-subtitle">
-              Un espacio diseñado para quienes quieren integrar la IA generativa a su práctica profesional sin perder de vista el razonamiento jurídico, la ética y la calidad técnica de su trabajo.
+              No es un curso genérico de tecnología. Es entrenamiento específico para abogad@s que
+              necesitan trabajar con IA sin renunciar al control del caso, la estrategia procesal ni la ética profesional.
             </p>
           </div>
 
           <div class="grid-3">
             <article class="card">
-              <div class="card-tag">Público objetivo</div>
-              <h3 class="card-title">Profesionales y futuros profesionales del Derecho</h3>
+              <div class="card-tag">Productividad sin perder rigor</div>
+              <h3 class="card-title">Escritos más claros en menos tiempo</h3>
               <div class="card-body">
-                • Abogados en ejercicio liberal.<br/>
-                • Personal del Poder Judicial y organismos públicos.<br/>
-                • Estudiantes avanzados de Derecho interesados en IA aplicada.
+                Aprendé a usar IA para mejorar borradores, estructurar la argumentación y detectar
+                redundancias, manteniendo la decisión última sobre el texto y sus fundamentos.
               </div>
               <div class="card-footer">
-                No se requieren conocimientos previos de programación.
+                ▸ Plantillas de prompts para demandas, contestaciones, recursos y dictámenes.
               </div>
             </article>
 
             <article class="card">
-              <div class="card-tag">Propósitos</div>
-              <h3 class="card-title">IA como aliada del pensamiento jurídico</h3>
+              <div class="card-tag">Análisis jurídico asistido</div>
+              <h3 class="card-title">Jurisprudencia y casos complejos</h3>
               <div class="card-body">
-                • Generar conciencia sobre la utilidad de la IAGen en el Derecho.<br/>
-                • Promover la IAGen como herramienta para potenciar creatividad y razonamiento crítico.<br/>
-                • Despertar curiosidad y actitud exploratoria frente a la IA.
+                Explorá cómo la IA puede ayudar a ordenar criterios jurisprudenciales, comparar sentencias
+                y construir cuadros sinópticos sin delegar el juicio jurídico.
               </div>
               <div class="card-footer">
-                Enfoque centrado en el criterio humano, no en la automatización ciega.
+                ▸ Enfoque en derecho procesal, civil, laboral y derechos humanos.
               </div>
             </article>
 
             <article class="card">
-              <div class="card-tag">Objetivos específicos</div>
-              <h3 class="card-title">Lo que vas a poder hacer al finalizar</h3>
+              <div class="card-tag">Ética y responsabilidad</div>
+              <h3 class="card-title">IA compatible con la deontología</h3>
               <div class="card-body">
-                • Conocer potencialidades y límites de la IAGen.<br/>
-                • Operar aplicaciones de IAGen para tareas jurídicas, aun sin experiencia previa.<br/>
-                • Aplicar pautas de uso responsable y ético.<br/>
-                • Redactar prompts efectivos para distintos escenarios jurídicos.<br/>
-                • Evaluar críticamente la pertinencia y exactitud de respuestas de IAGen.
+                Marco ético, límites y buenas prácticas: confidencialidad, datos sensibles, supervisión humana
+                significativa y responsabilidad indelegable del profesional.
               </div>
               <div class="card-footer">
-                Del “probar IA” a usarla con método y criterio.
+                ▸ Referencias a soft law y estándares internacionales sobre IA responsable.
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- PROGRAMA: CLASES -->
+      <!-- PROGRAMA -->
       <section id="programa" class="reveal">
         <div class="container">
           <div class="section-header">
             <div>
-              <div class="section-kicker">Contenido del taller</div>
-              <h2 class="section-title">4 clases · 2 horas cada una</h2>
+              <div class="section-kicker">Programa</div>
+              <h2 class="section-title">Estructura del entrenamiento</h2>
             </div>
             <p class="section-subtitle">
-              Modalidad presencial remota, con enfoque mixto: explicación magistral, demostraciones en pantalla y resolución de tareas jurídicas reales con IA.
+              El contenido se adapta a distintos fueros (civil, laboral, penal, contencioso) pero mantiene
+              un hilo común: usar IA como asistente, no como reemplazo del criterio jurídico.
             </p>
           </div>
 
           <div class="program-grid">
             <div class="program-outline">
-              <h3>Detalle de clases</h3>
+              <h3>Módulos principales</h3>
 
               <div class="program-item">
-                <div class="program-item-title">Clase 1 · Introducción a la IA generativa</div>
-                <div class="program-item-meta">Conceptos básicos y primeros casos de uso jurídicos</div>
+                <div class="program-item-title">Módulo 1 · Fundamentos de IA generativa</div>
+                <div class="program-item-meta">Contexto, límites y oportunidades para el derecho</div>
                 <p>
-                  • Definición de inteligencia artificial y tipos.<br/>
-                  • ABC de la IA generativa.<br/>
-                  • Modelos más populares: ChatGPT, Claude, Gemini, DeepSeek, Perplexity.<br/>
-                  • Ingreso, interfaz y configuración inicial en ChatGPT y Gemini.<br/>
-                  • Enfoque para interactuar, privacidad de datos y anonimización.<br/>
-                  • Capacidades multimodales.<br/>
-                  <strong>Casos de uso:</strong> redacción y control de documentos; detección de cláusulas abusivas en contratos de consumo y alquiler.
+                  Cómo funcionan los modelos de lenguaje, qué pueden y qué no pueden hacer, y por qué
+                  es clave entender sus sesgos, alucinaciones y límites probatorios.
                 </p>
               </div>
 
               <div class="program-item">
-                <div class="program-item-title">Clase 2 · Aplicaciones de IA para la práctica jurídica</div>
-                <div class="program-item-meta">Productividad, investigación y gestión de información</div>
+                <div class="program-item-title">Módulo 2 · Prompting jurídico avanzado</div>
+                <div class="program-item-meta">De la pregunta suelta al sistema de prompts reutilizables</div>
                 <p>
-                  • Investigación con IA y búsqueda profunda.<br/>
-                  • Imágenes con IA para marketing profesional y exposición de contenidos.<br/>
-                  • NotebookLM y gestión de documentos. Introducción a RAG para consultas sobre documentos jurídicos confiables.<br/>
-                  • Agenda de tareas con Gemini y recursos para aumentar productividad.<br/>
-                  • Herramientas de transcripción para audiencias y declaraciones.<br/>
-                  • Desarrollo de páginas web generadas con IA.<br/>
-                  • Alucinaciones, técnicas para reducirlas, sesgos y riesgos asociados.<br/>
-                  <strong>Casos de uso:</strong> preparación de testigos con simulación de preguntas; elaboración de alegatos; análisis de resoluciones para recursos.
+                  Estructuras de prompt para análisis de hechos, valoración de prueba, redacción de escritos,
+                  checklists procesales y resúmenes de expedientes.
                 </p>
               </div>
 
               <div class="program-item">
-                <div class="program-item-title">Clase 3 · Ingeniería de prompt básica</div>
-                <div class="program-item-meta">De la pregunta suelta al sistema de prompts</div>
+                <div class="program-item-title">Módulo 3 · IA en la valoración probatoria</div>
+                <div class="program-item-meta">Sana crítica racional y sistemas de apoyo</div>
                 <p>
-                  • Qué es la ingeniería de prompts. Recomendaciones generales.<br/>
-                  • Formato del prompt y sus elementos clave.<br/>
-                  • Estrategias y tácticas de prompting.<br/>
-                  • Razonamiento con IA: cadenas de prompts y pasos intermedios.<br/>
-                  <strong>Casos de uso:</strong> diseño de estrategia procesal; elaboración y revisión de demandas; ofrecimiento de pruebas y argumentos; simulacro de mediación asistida por IA.
+                  Enfoque cognitivo: cómo usar IA para organizar la información, explorar hipótesis y
+                  detectar incoherencias sin convertirla en “juez paralelo”.
                 </p>
               </div>
 
               <div class="program-item">
-                <div class="program-item-title">Clase 4 · Desafíos de la IA generativa y agentes de IA</div>
-                <div class="program-item-meta">Diseño de GPTs y Gems para tareas jurídicas</div>
+                <div class="program-item-title">Módulo 4 · Ética, confidencialidad y protocolos internos</div>
+                <div class="program-item-meta">Lineamientos para estudios y organismos públicos</div>
                 <p>
-                  • Diseño de GPTs (ChatGPT) y Gems (Gemini) mediante ingeniería de prompts.<br/>
-                  • Identificación de tareas automatizables y potenciables con IA.<br/>
-                  • Diseño de un system prompt alineado a la tarea jurídica.<br/>
-                  • Evaluación de resultados y ajustes iterativos.<br/>
-                  <strong>Casos de uso:</strong> elaboración de agentes de IAGen para tareas jurídicas concretas (ej.: análisis de resoluciones, borradores de escritos, checklists procesales).
+                  Diseño de políticas internas de uso de IA, clausulados contractuales, comunicación con clientes
+                  y documentación de la supervisión humana.
                 </p>
               </div>
             </div>
 
             <aside class="program-side">
-              <p><strong>Enfoque didáctico</strong></p>
               <p>
-                El taller adopta un <strong>enfoque mixto</strong> basado en explicación magistral y formación de competencias. Cada clase combina:
+                La capacitación combina exposición teórica, ejemplos reales de práctica jurídica
+                y ejercicios guiados en vivo. Cada participante se lleva:
               </p>
-              <ul style="margin:0 0 0 18px; padding:0; color:var(--text-soft);">
-                <li>Demostraciones en pantalla del uso de modelos de IAGen (estilo tutorial).</li>
-                <li>Bloques prácticos para aplicar las funciones a tareas jurídicas reales.</li>
-              </ul>
-              <p style="margin-top:10px;">
-                La propuesta busca que el estudiante:
-              </p>
-              <ul style="margin:0 0 0 18px; padding:0; color:var(--text-soft);">
-                <li>Se familiarice con las aplicaciones más utilizadas de IAGen.</li>
-                <li>Salga del curso con <strong>prompts eficientes</strong> y reutilizables.</li>
-                <li>Sea capaz de <strong>personalizar GPTs o Gems</strong> para una o más tareas jurídicas.</li>
-              </ul>
 
               <div class="program-pill-list">
-                <span class="pill">Presencial remoto</span>
-                <span class="pill">Demostraciones en vivo</span>
-                <span class="pill">Casos jurídicos reales</span>
-                <span class="pill">Prompts listos para usar</span>
-                <span class="pill">Material de apoyo</span>
+                <span class="pill">▸ Biblioteca de prompts jurídicos</span>
+                <span class="pill">▸ Plantillas reutilizables</span>
+                <span class="pill">▸ Guía de buenas prácticas en IA</span>
+                <span class="pill">▸ Ideas para protocolos internos</span>
+                <span class="pill">▸ Material de lectura recomendada</span>
               </div>
 
-              <p style="margin-top:14px;"><strong>Evaluación</strong></p>
-              <p>
-                • <em>Cuestionario de seguimiento</em>: multiple choice sobre contenidos de las clases (obligatorio, sin calificación).<br/>
-                • <em>Trabajo final</em>: aplicación personalizada de una herramienta de IA a una tarea concreta, con análisis crítico de las respuestas emitidas.
+              <p style="margin-top:14px;">
+                Modalidad ideal para:
               </p>
+              <ul style="margin:0 0 0 18px; padding:0; color:var(--text-soft);">
+                <li>Estudios jurídicos que quieren incorporar IA de forma ordenada.</li>
+                <li>Magistrad@s y funcionari@s que necesitan criterios claros de uso.</li>
+                <li>Equipos académicos y clínicos que trabajan con casos reales.</li>
+              </ul>
             </aside>
           </div>
         </div>
       </section>
 
-      <!-- CASOS DE USO DESTACADOS -->
+      <!-- CASOS DE USO -->
       <section id="casos-uso" class="reveal">
         <div class="container">
           <div class="section-header">
             <div>
-              <div class="section-kicker">Aplicación en el día a día</div>
-              <h2 class="section-title">Casos de uso jurídicos que trabajamos</h2>
+              <div class="section-kicker">Casos de uso</div>
+              <h2 class="section-title">Del expediente al flujo de trabajo con IA</h2>
             </div>
             <p class="section-subtitle">
-              No es un curso abstracto: cada bloque apunta a tareas concretas que realizás en el estudio, el juzgado o la cátedra.
+              Mostramos ejemplos reales de cómo la IA puede integrarse al día a día del estudio
+              o del juzgado, sin fricción con las reglas procesales ni con la deontología profesional.
             </p>
           </div>
 
           <div class="usecases-grid">
             <article class="card usecase">
-              <div class="usecase-label">Litigación y asesoramiento</div>
-              <h3>Escritos, contratos y audiencias mejor preparados</h3>
+              <div class="usecase-label">Litigación civil / laboral</div>
+              <h3>De carpeta caótica a estrategia clara</h3>
               <p>
-                • Redacción y control de escritos judiciales y dictámenes.<br/>
-                • Detección de cláusulas abusivas en contratos de consumo y alquiler.<br/>
-                • Preparación de testigos mediante simulación de preguntas.<br/>
-                • Elaboración de alegatos y organización de argumentos.
+                A partir de escritos, testimonios y documental digitalizada, la IA ayuda a ordenar
+                cronologías, detectar contradicciones y preparar cuadros comparativos de prueba,
+                siempre bajo supervisión del abogado.
               </p>
               <div class="usecase-badge">
-                <span class="dot"></span> Objetivo: más tiempo para la estrategia, menos tiempo en tareas repetitivas.
+                <span class="dot"></span> Resultado típico: más foco en la estrategia, menos tiempo en tareas repetitivas.
               </div>
             </article>
 
             <article class="card usecase">
-              <div class="usecase-label">Poder Judicial, organismos y academia</div>
-              <h3>Análisis de resoluciones y agentes a medida</h3>
+              <div class="usecase-label">Magistratura y función judicial</div>
+              <h3>Soporte a la redacción de sentencias</h3>
               <p>
-                • Análisis asistido de resoluciones judiciales para elaboración de recursos.<br/>
-                • Uso de NotebookLM y RAG para consultas sobre documentos jurídicos confiables.<br/>
-                • Diseño de agentes (GPTs/Gems) para tareas específicas: resúmenes, cuadros comparativos, checklists procesales.<br/>
-                • Uso de IA en docencia y clínicas jurídicas.
+                Borradores de considerandos, análisis de doctrina y jurisprudencia, estructuras
+                argumentativas tipo, alertas de posibles omisiones de agravios: la IA como
+                herramienta de chequeo, no como sustituto del juez.
               </p>
               <div class="usecase-badge">
-                <span class="dot"></span> Objetivo: institucionalizar un uso responsable y documentado de la IAGen.
+                <span class="dot"></span> Respeto estricto a la garantía de defensa en juicio y al deber de motivación.
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- TESTIMONIOS (GENÉRICOS EDITABLES) -->
+      <!-- TESTIMONIOS -->
       <section class="reveal">
         <div class="container">
           <div class="section-header">
             <div>
-              <div class="section-kicker">Experiencia de participantes</div>
-              <h2 class="section-title">Qué destacan quienes ya se forman en IA jurídica</h2>
+              <div class="section-kicker">Experiencia de colegas</div>
+              <h2 class="section-title">Qué dicen quienes ya usan IA en su práctica</h2>
             </div>
           </div>
 
           <div class="testimonials">
             <article class="testimonial">
               <div class="testimonial-quote">
-                “Pude pasar de hacer preguntas sueltas a tener prompts ordenados para demandas, recursos y contratos. Cambió la forma en que organizo el trabajo diario.”
+                “Pasé de probar IA de forma improvisada a tener un sistema estable de prompts
+                para recursos y demandas. La diferencia en claridad y tiempo es enorme.”
               </div>
               <div class="testimonial-meta">
-                <strong>Abogada litigante</strong> · Fuero civil y comercial
+                <strong>Abogada litigante</strong> · Fuero laboral · Estudio mediano
               </div>
             </article>
 
             <article class="testimonial">
               <div class="testimonial-quote">
-                “El enfoque en ética, límites y sesgos fue clave. No es un curso de ‘moda tecnológica’, sino una herramienta seria para el Poder Judicial.”
+                “El curso me dio lenguaje y criterios para discutir protocolos de IA dentro
+                del Poder Judicial, sin caer en entusiasmos acríticos ni en rechazo absoluto.”
               </div>
               <div class="testimonial-meta">
-                <strong>Funcionario judicial</strong> · Área civil / laboral
+                <strong>Funcionario judicial</strong> · Área civil y comercial
               </div>
             </article>
 
             <article class="testimonial">
               <div class="testimonial-quote">
-                “Me permitió llevar a clase ejemplos concretos y realistas sobre IA y Derecho, sin perder el foco en la argumentación y la prueba.”
+                “Lo más valioso fue ver usos concretos para análisis de prueba y redacción,
+                con advertencias claras sobre límites y responsabilidades.”
               </div>
               <div class="testimonial-meta">
-                <strong>Docente de Derecho</strong> · Nivel universitario
+                <strong>Docente y abogad@</strong> · Derecho procesal
               </div>
             </article>
           </div>
@@ -1195,46 +1175,45 @@
           <div class="section-header">
             <div>
               <div class="section-kicker">Preguntas frecuentes</div>
-              <h2 class="section-title">Lo que suelen preguntar antes de inscribirse</h2>
+              <h2 class="section-title">Dudas habituales de abogad@s sobre IA</h2>
             </div>
           </div>
 
           <div class="faq-grid">
             <div>
               <div class="faq-item">
-                <div class="faq-q">¿Necesito experiencia previa con IA o programación?</div>
+                <div class="faq-q">¿El curso enseña a programar?</div>
                 <div>
-                  No. El taller está pensado para abogad@s, personal judicial y estudiantes avanzados. Se parte desde las funciones básicas y se avanza hacia el diseño de prompts y agentes, siempre con acompañamiento.
+                  No. El foco está en el uso profesional de IA generativa desde el rol de abogad@,
+                  magistrad@ o investigador. Se ven conceptos técnicos esenciales, pero no se
+                  requiere saber programar.
                 </div>
               </div>
 
               <div class="faq-item">
-                <div class="faq-q">¿Qué herramientas vamos a usar?</div>
+                <div class="faq-q">¿Cómo se aborda la responsabilidad por errores de la IA?</div>
                 <div>
-                  Principalmente <strong>ChatGPT</strong> y <strong>Gemini</strong>, con referencias a Claude, DeepSeek, Perplexity, NotebookLM y herramientas de transcripción. Siempre se explica cómo acceder y configurar las versiones disponibles.
+                  Trabajamos con el principio de responsabilidad indelegable: la IA no firma escritos
+                  ni dicta sentencias. Se dan criterios para documentar la supervisión humana y para
+                  evitar una delegación indebida en el modelo.
                 </div>
               </div>
 
               <div class="faq-item">
-                <div class="faq-q">¿Cómo se aborda la ética y el uso responsable?</div>
+                <div class="faq-q">¿Se tratan cuestiones de confidencialidad y datos sensibles?</div>
                 <div>
-                  Se trabajan pautas de privacidad, anonimización y límites de la IAGen. Se hace énfasis en la responsabilidad indelegable del profesional, la necesidad de verificar la información y los riesgos de alucinaciones y sesgos.
-                </div>
-              </div>
-
-              <div class="faq-item">
-                <div class="faq-q">¿Qué me llevo al finalizar el taller?</div>
-                <div>
-                  • Un conjunto de prompts y estructuras reutilizables para tareas jurídicas.<br/>
-                  • Criterios claros para evaluar respuestas de IA.<br/>
-                  • Una experiencia práctica en el diseño de un agente de IA aplicado a tu propia realidad profesional.
+                  Sí. Se revisan buenas prácticas para evitar exponer datos de partes, testigos o
+                  información reservada en plataformas inadecuadas, y cómo trabajar con versiones
+                  locales o internas cuando sea necesario.
                 </div>
               </div>
             </div>
 
             <aside>
               <div class="faq-note">
-                <strong>Modalidad:</strong> presencial remoto, con clases en vivo y espacio para preguntas en tiempo real. Las actividades de evaluación (cuestionario y trabajo final) están pensadas para consolidar lo aprendido, no para “aprobar un examen”.
+                <strong>Importante:</strong> la capacitación no reemplaza el estudio de la normativa
+                vigente, los códigos de ética ni los protocolos internos de cada institución.
+                El objetivo es que la IA se integre como herramienta de apoyo, en línea con esas normas.
               </div>
             </aside>
           </div>
@@ -1246,9 +1225,10 @@
         <div class="container">
           <div class="cta-final">
             <div>
-              <h2>¿Te gustaría participar o llevar el taller a tu institución?</h2>
+              <h2>¿Te gustaría llevar esta capacitación a tu estudio, cátedra u organismo?</h2>
               <p>
-                Completá el formulario y recibirás la información sobre próximas fechas, aranceles y modalidad de inscripción. También podemos coordinar ediciones a medida para estudios, organismos o cátedras.
+                Completá el formulario y coordinamos una edición a medida para tu equipo
+                (modalidad online, híbrida o presencial, según ubicación y disponibilidad).
               </p>
             </div>
             <form class="cta-form" onsubmit="handleSubmit(event)">
@@ -1259,7 +1239,7 @@
                 <input class="input" type="email" name="email" placeholder="Mail de contacto" required />
               </div>
               <div class="cta-form-row">
-                <input class="input" type="text" name="rol" placeholder="Rol (abogad@, personal judicial, estudiante, etc.)" />
+                <input class="input" type="text" name="rol" placeholder="Rol (abogad@ litigante, magistrad@, docente, etc.)" />
               </div>
               <div class="cta-form-row">
                 <input class="input" type="text" name="organizacion" placeholder="Estudio, organismo o institución (opcional)" />
@@ -1270,7 +1250,7 @@
                 </button>
               </div>
               <div class="cta-disclaimer">
-                Usaremos estos datos únicamente para enviarte información sobre este taller de IA generativa para la práctica jurídica.
+                No compartimos tus datos con terceros. Usamos esta información solo para responder a tu consulta sobre la capacitación.
               </div>
             </form>
           </div>
@@ -1280,10 +1260,9 @@
 
     <footer>
       <div class="container footer-row">
-        <div>© <span id="year"></span> Taller de IA Generativa para la Práctica Jurídica · Todos los derechos reservados.</div>
+        <div>© <span id="year"></span> IA Generativa para Abogad@s · Todos los derechos reservados.</div>
         <div class="footer-links">
-          <a href="#publico">Público objetivo</a>
-          <a href="#programa">Clases</a>
+          <a href="#para-abogados">Programa</a>
           <a href="#faq">FAQ</a>
           <a href="#contacto">Contacto</a>
         </div>
@@ -1292,10 +1271,10 @@
   </div>
 
   <script>
-    // Año dinámico
+    // Año dinámico en el footer
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Menú móvil
+    // Menú móvil tipo burger
     const burger = document.getElementById("burger");
     const navLinks = document.querySelector(".nav-links");
 
@@ -1303,13 +1282,14 @@
       navLinks.classList.toggle("open");
     });
 
+    // Cerrar menú al hacer click en un link (en móvil)
     navLinks.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         navLinks.classList.remove("open");
       });
     });
 
-    // Animación scroll
+    // Animación de aparición al hacer scroll (IntersectionObserver)
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -1319,15 +1299,17 @@
           }
         });
       },
-      { threshold: 0.16 }
+      {
+        threshold: 0.16,
+      }
     );
 
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-    // Manejo simple del formulario (podés reemplazar por backend real)
+    // Manejo simple del formulario (se puede reemplazar por backend real)
     function handleSubmit(event) {
       event.preventDefault();
-      alert("Gracias por tu interés. Te contactaremos a la brevedad con más información sobre el taller.");
+      alert("Gracias por tu interés. Nos pondremos en contacto a la brevedad.");
       event.target.reset();
     }
   </script>
