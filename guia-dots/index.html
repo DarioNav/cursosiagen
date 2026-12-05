@@ -86,8 +86,14 @@
   .big{font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.05;font-weight:600;letter-spacing:-.015em;margin:22px 0 14px}
   .big .blue{color:var(--blue);display:block;font-size:.82em}
   .lead{color:var(--muted);font-size:1.12rem;max-width:620px}
-  .dark-card{background:var(--ink);color:#fff;border-radius:12px;padding:18px;margin:24px 0;display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center}
-  .dark-card img{width:100%;border-radius:6px;display:block;background:#fff}
+  .dark-card{background:var(--ink);color:#fff;border-radius:16px;padding:20px;margin:24px 0;display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center}
+  .dark-card .phone{border-radius:12px;padding:18px 18px 0;overflow:hidden;background:#fff}
+  .dark-card .phone img{width:100%;display:block;filter:drop-shadow(0 10px 20px rgba(0,0,0,.25));transition:transform .5s}
+  .dark-card:hover .phone img{transform:translateY(-6px)}
+  .dark-card p.d{color:rgba(255,255,255,.75);margin-top:8px}
+  .dark-card a.vid{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;margin-top:16px;color:#fff;font-weight:600;text-decoration:none;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);transition:background .25s}
+  .dark-card a.vid:hover{background:rgba(255,255,255,.2)}
+  .dark-card a.vid span{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#2f6bff,#ff2fa8);display:inline-flex;align-items:center;justify-content:center;font-size:.7rem}
   .dark-card .mono{color:var(--lav);display:block;margin-bottom:10px}
   .dark-card p.t{font-family:var(--serif);font-weight:600;font-size:1.25rem;line-height:1.3}
   .dark-card small{color:var(--lav);display:block;margin-top:6px}
@@ -134,32 +140,41 @@
   .reveal.in{opacity:1;transform:none}
 
   /* Navegación con puntos */
-  .dotnav{position:fixed;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:40}
-  .dotnav a{width:12px;height:12px;border-radius:50%;background:rgba(150,150,170,.45);display:block;transition:transform .25s,background .25s}
-  .dotnav a.active{transform:scale(1.4)}
-  .dotnav a:nth-child(1).active{background:#2f6bff}
-  .dotnav a:nth-child(2).active{background:#7ed321}
-  .dotnav a:nth-child(3).active{background:#ff2fa8}
 
   @media (max-width:560px){
     .ab{grid-template-columns:1fr}
     .ab > div + div{border-left:0;border-top:1px solid var(--line);padding:16px 0 0;margin-top:16px}
-    .dark-card{grid-template-columns:90px 1fr}
+    .dark-card{grid-template-columns:1fr}
+    .dark-card .phone{max-width:240px;margin:0 auto;width:100%}
     .prompt-head{flex-direction:column;align-items:flex-start}
-    .dotnav{right:8px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
     .reveal{opacity:1;transform:none}
   }
+  /* Navegación rápida */
+  html{scroll-padding-top:96px}
+  #crear,#workspace,#prompt-clave{scroll-margin-top:96px}
+  .quick{position:sticky;top:0;z-index:40;display:flex;justify-content:center;align-items:center;gap:8px;padding:12px 16px;
+    background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08);
+    overflow-x:auto;scrollbar-width:none}
+  .quick::-webkit-scrollbar{display:none}
+  .quick-l{color:rgba(255,255,255,.55);font-size:.88rem;margin-right:4px;white-space:nowrap}
+  .quick a{flex:none;display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;
+    padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);transition:background .25s,transform .2s,border-color .25s;white-space:nowrap}
+  .quick a:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
+  .quick a.active{background:#fff;color:var(--ink);border-color:#fff}
+  .quick i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+  @media (max-width:760px){.quick{justify-content:flex-start}.quick-l{display:none}.quick .lg{display:none}.quick{gap:6px;padding:10px 10px}.quick a{font-size:.86rem;padding:8px 12px;gap:6px}}
 </style>
 </head>
 <body>
 
-<nav class="dotnav" aria-label="Secciones">
-  <a href="#p1" title="01 / Empezá en el celular"></a>
-  <a href="#p2" title="02 / Configuración inicial"></a>
-  <a href="#p3" title="03 / Tu prompt clave"></a>
+<nav class="quick" aria-label="Ir directo a">
+  <span class="quick-l">Ir directo a</span>
+  <a href="#crear"><i style="background:#2f6bff"></i><span>Creación<span class="lg"> del Dot</span></span></a>
+  <a href="#workspace"><i style="background:#7ed321"></i><span><span class="lg">Conectar </span>Google Workspace</span></a>
+  <a href="#prompt-clave"><i style="background:#ff2fa8"></i><span>Prompt<span class="lg"> de configuración</span></span></a>
 </nav>
 
 <!-- ================= 01 / PORTADA ================= -->
@@ -207,19 +222,20 @@
   <div class="wrap">
     <header class="topbar mono"><span class="l">Dots de ChatGPT</span><span class="r">Guía &nbsp;/&nbsp; Darío Navarro</span></header>
     <p class="kicker mono">02 / Configuración inicial</p>
-    <h2 class="big reveal">Tu primer ingreso</h2>
+    <h2 class="big reveal" id="crear">Tu primer ingreso</h2>
     <p class="lead reveal">Cuando abrís Dot por primera vez, empezá por crearlo. Podés elegir su nombre y apariencia.</p>
 
     <div class="dark-card reveal">
-      <img src="img/creacion-dot.png" alt="Pantalla de creación de Dot en la app">
+      <div class="phone"><img src="img/creacion-dot.png" alt="Pantalla de creación de Dot: elegís nombre, color y personaje"></div>
       <div>
         <span class="mono">Creación de Dot</span>
         <p class="t">Seguí las indicaciones que aparecen al entrar desde la app.</p>
-        <small><a href="https://learn.chatgpt.com/docs/whats-new/dots-october-9-2026" target="_blank" rel="noopener" style="color:inherit">Recorte del video oficial de OpenAI.</a></small>
+        <p class="d">Elegí el nombre, el color y el personaje de tu Dot.</p>
+        <a class="vid" href="https://learn.chatgpt.com/docs/whats-new/dots-october-9-2026" target="_blank" rel="noopener"><span>▶</span>Mirá el video oficial de OpenAI</a>
       </div>
     </div>
 
-    <h2 class="sec reveal">Conectá Google Workspace</h2>
+    <h2 class="sec reveal" id="workspace">Conectá Google Workspace</h2>
     <p class="lead reveal">Si el alta inicial te ofrece conectar apps, hacelo ahí. Si no, terminá de crear tu Dot y tocá su avatar:</p>
     <div class="path reveal">Personalizar → Complementos</div>
 
@@ -234,7 +250,7 @@
 </section>
 
 <!-- ================= 03 / PROMPT CLAVE ================= -->
-<section class="paper page" id="p3" style="background:var(--paper-2)">
+<section class="paper page" id="prompt-clave" style="background:var(--paper-2)">
   <div class="wrap">
     <header class="topbar mono"><span class="l">Dots de ChatGPT</span><span class="r">Guía &nbsp;/&nbsp; Darío Navarro</span></header>
     <p class="kicker mono">03 / Tu prompt clave</p>
@@ -301,11 +317,14 @@ Si hay un adjunto relevante, guardalo en la carpeta de Drive que te indique y pa
 (function(){
   const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.15});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-  const links=[...document.querySelectorAll('.dotnav a')];
-  const so = new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.isIntersecting){ links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)); }
-  }),{threshold:.35});
-  document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
+  const links=[...document.querySelectorAll('.quick a')];
+  const ids=links.map(a=>a.getAttribute('href').slice(1));
+  function mark(){
+    let cur=null;
+    for(const id of ids){const el=document.getElementById(id); if(el && el.getBoundingClientRect().top<window.innerHeight*.45) cur=id;}
+    links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  }
+  addEventListener('scroll',mark,{passive:true}); mark();
 })();
 
 /* ---- Puntos de colores flotantes en la portada ---- */
