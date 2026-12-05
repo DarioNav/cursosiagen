@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dots de ChatGPT: guía rápida · Darío Navarro</title>
+<meta name="description" content="Guía rápida para crear tu Dot en ChatGPT, conectar Google Workspace y usar tu prompt clave de agenda.">
+<meta property="og:title" content="Dots de ChatGPT: guía rápida">
+<meta property="og:description" content="Creá tu Dot, conectá Google Workspace y copiá tu prompt clave. Por Darío Navarro.">
+<meta property="og:image" content="img/portada-dots.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='30' cy='35' r='18' fill='%232f6bff'/><circle cx='70' cy='35' r='18' fill='%237ed321'/><circle cx='30' cy='72' r='18' fill='%23ffc21a'/><circle cx='70' cy='72' r='18' fill='%23ff2fa8'/></svg>">
+<style>
+  :root{
+    --ink:#141826; --ink-2:#1d2233; --paper:#f3f0e8; --paper-2:#ece8dc;
+    --blue:#2a4fe0; --lav:#9fb0ff; --muted:#5b6070; --line:#c9c6bd;
+    --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+  a{color:var(--blue)}
+  .mono{font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;font-weight:700;font-size:.78rem}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+
+  /* ---------- Barra superior ---------- */
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:22px 0 16px;border-bottom:1px solid currentColor;border-color:rgba(255,255,255,.25)}
+  .topbar .l{color:var(--lav)}
+  .topbar .r{color:#fff}
+  .paper .topbar{border-color:var(--line)}
+  .paper .topbar .l{color:var(--blue)}
+  .paper .topbar .r{color:var(--ink)}
+  .kicker{margin-top:20px;color:var(--lav)}
+  .paper .kicker{color:var(--blue)}
+
+  /* ---------- Portada ---------- */
+  .cover{background:#000;color:#fff;position:relative;overflow:hidden}
+  .cover canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .cover .wrap{position:relative;z-index:2}
+  .hero{position:relative;margin:8px auto 0;max-width:620px}
+  .hero img{width:100%;display:block;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+  .hero::after{content:"";position:absolute;left:12%;right:12%;top:14%;height:34%;border-radius:50%;
+    background:conic-gradient(from 0deg,#2f6bff,#7ed321,#ffc21a,#ff2fa8,#a35cff,#2f6bff);filter:blur(70px);opacity:.28;z-index:-1;animation:spin 14s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hero img{animation:float 6s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-8px)}}
+
+  .cover-body{background:var(--ink);padding:8px 0 0;position:relative;z-index:2}
+  .cover-body h1{font-size:clamp(1.35rem,3.4vw,1.75rem);line-height:1.25;padding:18px 0 16px;font-weight:800}
+  .note{background:#26304f;border-radius:10px;padding:14px 16px}
+  .note .mono{color:var(--lav);display:block;margin-bottom:6px}
+  .card-light{background:var(--paper);color:var(--ink);border-radius:12px;padding:22px 20px 20px;margin-top:16px}
+  .card-light h2{font-size:clamp(1.2rem,3vw,1.5rem);font-weight:800;margin-bottom:14px}
+  .ab{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .ab > div{padding-right:18px}
+  .ab > div + div{border-left:1px solid var(--line);padding:0 0 0 18px}
+  .ab .mono{color:var(--blue);display:block;margin-bottom:14px}
+  .shot{background:#fff;border-radius:8px;height:58px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:14px;border:1px solid #e3e0d8}
+  .shot img{height:40px;width:auto}
+  .shot.menu{justify-content:space-between;padding:0 14px;font-weight:800;font-size:1.05rem}
+  .shot.menu span{display:flex;align-items:center;gap:10px}
+  .shot.menu img{height:22px}
+  .shot.menu b{color:var(--blue);font-size:1.4rem;transition:transform .3s}
+  .shot.menu:hover b{transform:translateX(5px)}
+  .pulse{position:relative}
+  .cover-foot{padding:24px 0 8px}
+  .cover-foot h3{font-size:1.2rem;font-weight:800;margin-bottom:8px}
+  .cover-foot p{color:var(--lav);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+  .cover-foot a{color:#fff;font-weight:800;text-decoration:none;border-bottom:2px solid transparent;transition:border-color .2s}
+  .cover-foot a:hover{border-color:var(--lav)}
+
+  .footer{display:flex;justify-content:space-between;padding:16px 0 22px;margin-top:22px;border-top:1px solid rgba(255,255,255,.25);color:var(--lav)}
+  .paper .footer{border-color:var(--line);color:var(--ink)}
+
+  .scroll-hint{display:flex;justify-content:center;padding:6px 0 18px}
+  .scroll-hint a{color:var(--lav);text-decoration:none;font-size:1.4rem;animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(6px)}}
+
+  /* ---------- Páginas papel ---------- */
+  .paper{background:var(--paper)}
+  .page{padding-bottom:4px}
+  .big{font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.05;font-weight:900;letter-spacing:-.02em;margin:22px 0 14px}
+  .big .blue{color:var(--blue);display:block;font-size:.82em}
+  .lead{color:var(--muted);font-size:1.12rem;max-width:620px}
+  .dark-card{background:var(--ink);color:#fff;border-radius:12px;padding:18px;margin:24px 0;display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center}
+  .dark-card img{width:100%;border-radius:6px;display:block;background:#fff}
+  .dark-card .mono{color:var(--lav);display:block;margin-bottom:10px}
+  .dark-card p.t{font-weight:800;font-size:1.15rem;line-height:1.3}
+  .dark-card small{color:var(--lav);display:block;margin-top:6px}
+  h2.sec{font-size:clamp(1.6rem,4.6vw,2.1rem);font-weight:900;letter-spacing:-.01em;margin:30px 0 10px}
+  .path{display:inline-block;background:#e4e6fb;color:var(--blue);font-weight:800;padding:10px 14px;border-radius:6px;margin:14px 0 18px;width:100%}
+  .steps{list-style:none;border-top:1px solid var(--line)}
+  .steps li{display:grid;grid-template-columns:56px 1fr;padding:16px 0;border-bottom:1px solid var(--line)}
+  .steps .n{font-family:var(--mono);color:var(--blue);font-weight:800;font-size:1.5rem;line-height:1.1}
+  .steps h4{font-size:1.15rem;font-weight:800;margin-bottom:4px}
+  .fine{color:var(--muted);font-size:.92rem;margin-top:14px}
+
+  /* ---------- Prompt ---------- */
+  .prompt{background:var(--ink);color:#fff;border-radius:14px;padding:22px 22px 20px;margin:26px 0;position:relative;overflow:hidden}
+  .prompt::before{content:"";position:absolute;inset:-2px;border-radius:16px;padding:2px;
+    background:conic-gradient(from var(--a,0deg),#2f6bff,#7ed321,#ffc21a,#ff2fa8,#2f6bff);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+    opacity:.75;animation:rot 6s linear infinite;pointer-events:none}
+  @property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+  @keyframes rot{to{--a:360deg}}
+  .prompt-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+  .prompt-head .mono{color:var(--lav)}
+  .prompt-text{font-size:1.02rem;line-height:1.62;white-space:pre-line}
+  .copy-btn{font-family:var(--mono);font-weight:700;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;border-radius:999px;padding:10px 16px;
+    background:#fff;color:var(--ink);transition:transform .15s,background .25s,color .25s;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+  .copy-btn:hover{transform:translateY(-2px)}
+  .copy-btn:active{transform:scale(.96)}
+  .copy-btn.ok{background:#7ed321;color:#0d1a00}
+  .copy-btn svg{width:16px;height:16px}
+  .copy-big{display:flex;justify-content:center;margin-top:20px}
+  .copy-big .copy-btn{padding:14px 26px;font-size:.9rem;background:linear-gradient(90deg,#2f6bff,#a35cff,#ff2fa8);color:#fff}
+  .copy-big .copy-btn.ok{background:#7ed321;color:#0d1a00}
+  h3.confirm{font-size:1.3rem;font-weight:800;margin-top:6px}
+  .help{display:inline-block;margin-top:14px;font-weight:800;text-decoration:none}
+  .help:hover{text-decoration:underline}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;
+    font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .35s cubic-bezier(.2,1.4,.4,1);z-index:50;display:flex;gap:10px;align-items:center;visibility:hidden}
+  .toast.show{transform:translate(-50%,0);visibility:visible}
+  .toast i{width:10px;height:10px;border-radius:50%;background:#7ed321;display:inline-block}
+
+  /* Revelado al hacer scroll */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* Navegación con puntos */
+  .dotnav{position:fixed;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:40}
+  .dotnav a{width:12px;height:12px;border-radius:50%;background:rgba(150,150,170,.45);display:block;transition:transform .25s,background .25s}
+  .dotnav a.active{transform:scale(1.4)}
+  .dotnav a:nth-child(1).active{background:#2f6bff}
+  .dotnav a:nth-child(2).active{background:#7ed321}
+  .dotnav a:nth-child(3).active{background:#ff2fa8}
+
+  @media (max-width:560px){
+    .ab{grid-template-columns:1fr}
+    .ab > div + div{border-left:0;border-top:1px solid var(--line);padding:16px 0 0;margin-top:16px}
+    .dark-card{grid-template-columns:90px 1fr}
+    .prompt-head{flex-direction:column;align-items:flex-start}
+    .dotnav{right:8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<nav class="dotnav" aria-label="Secciones">
+  <a href="#p1" title="01 / Empezá en el celular"></a>
+  <a href="#p2" title="02 / Configuración inicial"></a>
+  <a href="#p3" title="03 / Tu prompt clave"></a>
+</nav>
+
+<!-- ================= 01 / PORTADA ================= -->
+<section class="cover" id="p1">
+  <canvas id="dots-bg" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <header class="topbar mono"><span class="l">Dots de ChatGPT</span><span class="r">Guía &nbsp;/&nbsp; Darío Navarro</span></header>
+    <p class="kicker mono">01 / Empezá en el celular</p>
+    <div class="hero"><img src="img/portada-dots.png" alt="Logo de Dots con cuatro personajes de peluche de colores"></div>
+  </div>
+  <div class="cover-body">
+    <div class="wrap">
+      <h1 class="reveal">Creá tu Dot y delegale tu primera tarea.</h1>
+      <div class="note reveal">
+        <span class="mono">Necesitás una suscripción compatible</span>
+        ChatGPT Plus o Pro para cuentas personales elegibles (18+).
+      </div>
+      <div class="card-light reveal">
+        <h2>Abrí la app actualizada de ChatGPT</h2>
+        <div class="ab">
+          <div>
+            <span class="mono">A / Barra inferior</span>
+            <div class="shot pulse"><img src="img/barra-inferior.png" alt="Barra inferior de la app con el ícono de Dot señalado"></div>
+            <p>Tocá el ícono señalado.</p>
+          </div>
+          <div>
+            <span class="mono">B / Menú lateral</span>
+            <div class="shot menu"><span><img src="img/icono-dot.png" alt="">Dot</span><b>→</b></div>
+            <p>Buscá la entrada de Dot.</p>
+          </div>
+        </div>
+      </div>
+      <div class="cover-foot reveal">
+        <h3>Seguí los pasos para crear tu Dot.</h3>
+        <p>Si no aparece, probá desde una computadora: <a href="https://chatgpt.com/dots" target="_blank" rel="noopener">chatgpt.com/dots</a></p>
+      </div>
+      <footer class="footer mono"><span>Darío Navarro &nbsp;/&nbsp; Dic 2026</span><span>01 / 03</span></footer>
+      <div class="scroll-hint"><a href="#p2" aria-label="Ir a la siguiente sección">↓</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 / CONFIGURACIÓN ================= -->
+<section class="paper page" id="p2">
+  <div class="wrap">
+    <header class="topbar mono"><span class="l">Dots de ChatGPT</span><span class="r">Guía &nbsp;/&nbsp; Darío Navarro</span></header>
+    <p class="kicker mono">02 / Configuración inicial</p>
+    <h2 class="big reveal">Tu primer ingreso</h2>
+    <p class="lead reveal">Cuando abrís Dot por primera vez, empezá por crearlo. Podés elegir su nombre y apariencia.</p>
+
+    <div class="dark-card reveal">
+      <img src="img/creacion-dot.png" alt="Pantalla de creación de Dot en la app">
+      <div>
+        <span class="mono">Creación de Dot</span>
+        <p class="t">Seguí las indicaciones que aparecen al entrar desde la app.</p>
+        <small><a href="https://learn.chatgpt.com/docs/whats-new/dots-october-9-2026" target="_blank" rel="noopener" style="color:inherit">Recorte del video oficial de OpenAI.</a></small>
+      </div>
+    </div>
+
+    <h2 class="sec reveal">Conectá Google Workspace</h2>
+    <p class="lead reveal">Si el alta inicial te ofrece conectar apps, hacelo ahí. Si no, terminá de crear tu Dot y tocá su avatar:</p>
+    <div class="path reveal">Personalizar → Complementos</div>
+
+    <ol class="steps">
+      <li class="reveal"><span class="n">01</span><div><h4>Elegí las apps</h4><p>Gmail, Google Calendar y Google Drive. Tocá <em>Instalar complemento</em> o <em>Conectar</em>, si aparece.</p></div></li>
+      <li class="reveal"><span class="n">02</span><div><h4>Autorizá en Google</h4><p>Elegí tu cuenta y revisá los permisos. Si hay un alta conjunta, marcá solo las apps que vas a usar.</p></div></li>
+    </ol>
+    <p class="fine reveal">Drive también cubre Docs, Sheets y Slides.</p>
+
+    <footer class="footer mono"><span>Darío Navarro &nbsp;/&nbsp; Dic 2026</span><span>02 / 03</span></footer>
+  </div>
+</section>
+
+<!-- ================= 03 / PROMPT CLAVE ================= -->
+<section class="paper page" id="p3" style="background:var(--paper-2)">
+  <div class="wrap">
+    <header class="topbar mono"><span class="l">Dots de ChatGPT</span><span class="r">Guía &nbsp;/&nbsp; Darío Navarro</span></header>
+    <p class="kicker mono">03 / Tu prompt clave</p>
+    <h2 class="big reveal">Agendá. Anticipate.<span class="blue">Prepará una respuesta.</span></h2>
+    <p class="lead reveal">Pegá este mensaje una vez en el chat de Dot. Después, contale tus eventos como lo harías con un asistente.</p>
+
+    <div class="prompt reveal">
+      <div class="prompt-head">
+        <span class="mono">Copiá y pegá</span>
+        <button class="copy-btn" data-copy type="button" aria-label="Copiar el prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copiar</span>
+        </button>
+      </div>
+      <p class="prompt-text" id="prompt">Guardá estas instrucciones para mi agenda. Cuando te cuente que tengo un evento, agendalo directamente en mi Google Calendar. Si te falta la fecha o la hora, preguntame. Para cada evento que te pida seguir, configurá una tarea que se active al llegar un correo de Gmail del remitente o con el asunto que te indique. Si el correo afecta lo agendado, avisame por este chat, explicame qué cambió y dejá un borrador de respuesta en Gmail.
+Si hay un adjunto relevante, guardalo en la carpeta de Drive que te indique y pasame el enlace. No envíes correos ni muevas eventos sin mi aprobación. Confirmame qué seguimiento quedó activo y detenelo al terminar el evento.</p>
+      <div class="copy-big">
+        <button class="copy-btn" data-copy type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copiar prompt</span>
+        </button>
+      </div>
+    </div>
+
+    <h3 class="confirm reveal">Confirmá que quedó activo</h3>
+    <p class="lead reveal" style="font-size:1rem">Revisá el seguimiento en Actividad. Si tu cuenta no lo puede activar al llegar un correo, pedile una revisión periódica de Gmail.</p>
+    <a class="help reveal" href="https://learn.chatgpt.com/docs/dots/tasks-and-memory" target="_blank" rel="noopener">Ayuda oficial: seguimiento por eventos ↗</a>
+
+    <footer class="footer mono"><span>Darío Navarro &nbsp;/&nbsp; Dic 2026</span><span>03 / 03</span></footer>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><i></i>Prompt copiado. Pegalo en el chat de Dot.</div>
+
+<script>
+/* ---- Copiar prompt ---- */
+(function(){
+  const text = () => document.getElementById('prompt').innerText.trim();
+  const toast = document.getElementById('toast');
+  let t;
+  async function copy(btn){
+    const s = text();
+    try { await navigator.clipboard.writeText(s); }
+    catch(e){
+      const ta = document.createElement('textarea');
+      ta.value = s; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    document.querySelectorAll('[data-copy]').forEach(b=>{
+      const l=b.querySelector('span'); if(!b.dataset.label) b.dataset.label=l.textContent;
+      b.classList.add('ok'); l.textContent='¡Copiado!';
+    });
+    toast.classList.add('show');
+    clearTimeout(t);
+    t = setTimeout(()=>{
+      toast.classList.remove('show');
+      document.querySelectorAll('[data-copy]').forEach(b=>{b.classList.remove('ok'); b.querySelector('span').textContent=b.dataset.label;});
+    },2200);
+  }
+  document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copy(b)));
+})();
+
+/* ---- Revelado al hacer scroll ---- */
+(function(){
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const links=[...document.querySelectorAll('.dotnav a')];
+  const so = new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){ links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)); }
+  }),{threshold:.35});
+  document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
+})();
+
+/* ---- Puntos de colores flotantes en la portada ---- */
+(function(){
+  const c=document.getElementById('dots-bg'); if(!c) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const x=c.getContext('2d'); const cols=['#2f6bff','#7ed321','#ffc21a','#ff2fa8','#a35cff'];
+  let W,H,P=[],dpr=Math.min(devicePixelRatio||1,2),mx=-999,my=-999;
+  function size(){W=c.offsetWidth;H=c.offsetHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.round(W*H/22000);P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,
+      vx:(Math.random()-.5)*.25,vy:-.1-Math.random()*.3,c:cols[Math.random()*cols.length|0],a:.25+Math.random()*.55}));}
+  c.parentElement.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top;});
+  c.parentElement.addEventListener('pointerleave',()=>{mx=my=-999});
+  function tick(){x.clearRect(0,0,W,H);
+    for(const p of P){const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);
+      if(d<90){p.x+=dx/d*1.6;p.y+=dy/d*1.6;}
+      p.x+=p.vx;p.y+=p.vy; if(p.y<-10){p.y=H+10;p.x=Math.random()*W;} if(p.x<-10)p.x=W+10; if(p.x>W+10)p.x=-10;
+      x.globalAlpha=p.a;x.fillStyle=p.c;x.shadowColor=p.c;x.shadowBlur=8;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}
+    requestAnimationFrame(tick);}
+  addEventListener('resize',size); size(); tick();
+})();
+</script>
+</body>
+</html>
